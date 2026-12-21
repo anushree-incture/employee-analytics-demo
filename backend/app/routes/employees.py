@@ -1,10 +1,9 @@
 from fastapi import APIRouter, Depends, Query, HTTPException
 from sqlalchemy.orm import Session
-from ..auth import require_token
 from ..database import get_db
 from ..models import Employee
 from ..schemas import EmployeeOut
-router = APIRouter(prefix="/employees", tags=["Employees"], dependencies=[Depends(require_token)])
+router = APIRouter(prefix="/employees", tags=["Employees"])
 @router.get("", response_model=list[EmployeeOut])
 def list_employees(department: str | None = Query(None), location: str | None = Query(None), status: str | None = Query(None, alias="employment_status"), db: Session = Depends(get_db)):
     q = db.query(Employee)

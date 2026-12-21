@@ -1,10 +1,9 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy import func
 from sqlalchemy.orm import Session
-from ..auth import require_token
 from ..database import get_db
 from ..models import Employee
-router = APIRouter(prefix="/analytics", tags=["Analytics"], dependencies=[Depends(require_token)])
+router = APIRouter(prefix="/analytics", tags=["Analytics"])
 @router.get("/summary")
 def summary(db: Session = Depends(get_db)):
     return {"total_employees": db.query(Employee).count(), "active_employees": db.query(Employee).filter(Employee.employment_status=="Active").count(), "departments": db.query(func.count(func.distinct(Employee.department))).scalar(), "locations": db.query(func.count(func.distinct(Employee.location))).scalar()}
